@@ -37,23 +37,13 @@ class Product:
     def buy(self, quantity):
         if quantity <= 0 or quantity > self._quantity:
             raise ValueError("Not enough product")
-        self.set_quantity(quantity)
+
+        self.set_quantity(self._quantity - quantity)
+
         return self._price * quantity
 
 
 
-bose = Product("Bose QuietComfort Earbuds", price=250, quantity=500)
-mac = Product("MacBook Air M2", price=1450, quantity=100)
-
-print(bose.buy(50))
-print(mac.buy(100))
-print(mac.is_active())
-
-bose.show()
-mac.show()
-
-bose.set_quantity(1000)
-bose.show()
 
 
 
